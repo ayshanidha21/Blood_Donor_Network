@@ -1,0 +1,384 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Blood Network | Dashboard</title>
+
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body class="dashboard-body">
+
+<header class="navbar">
+
+    <h2>🩸 Blood Network</h2>
+
+    
+    <nav class="nav-links">
+        <a href="#home">Dashboard</a>
+        <a href="#donor">My Profile</a>
+        <a href="#bloodRequests">Blood Requests</a>
+        <a href="#hospitals">Hospitals</a>
+        <a href="#patients">Patients</a>
+    </nav>
+
+
+    <button class="logout-btn" onclick="logout()">
+        Logout
+    </button>
+
+</header>
+
+
+<main class="dashboard-container" id="home">
+
+    <!-- WELCOME -->
+
+    <section class="welcome-section">
+
+        <h1>
+            Welcome, <span id="userName">User</span> 👋
+        </h1>
+
+        <p>
+            Find blood requirements, nearby hospitals
+            and matching blood donors.
+        </p>
+
+    </section>
+
+
+    <!-- STATISTICS -->
+
+    <section class="stats-grid">
+
+        <div class="stat-card">
+
+            <h3>Registered Donors</h3>
+
+            <div
+                class="stat-number"
+                id="donorCount">
+                0
+            </div>
+
+        </div>
+
+
+        <div class="stat-card">
+            
+<!-- CREATE BLOOD REQUEST -->
+<section id="bloodRequests" class="section">
+
+    <h2 class="section-title">🩸 Create Blood Request</h2>
+
+    <form id="bloodRequestForm">
+
+        <div class="input-group">
+            <label for="requestPatientName">Patient Name</label>
+            <input type="text" id="requestPatientName"
+                   placeholder="Enter patient name" required>
+        </div>
+
+        <div class="input-group">
+            <label for="requestBloodGroup">Required Blood Group</label>
+            <select id="requestBloodGroup" required>
+                <option value="">Select blood group</option>
+                <option value="A+">A+</option>
+                <option value="A-">A-</option>
+                <option value="B+">B+</option>
+                <option value="B-">B-</option>
+                <option value="AB+">AB+</option>
+                <option value="AB-">AB-</option>
+                <option value="O+">O+</option>
+                <option value="O-">O-</option>
+            </select>
+        </div>
+
+        <div class="input-group">
+            <label for="requestUnits">Units Required</label>
+            <input type="number" id="requestUnits"
+                   min="1" max="20" value="1" required>
+        </div>
+
+        <div class="input-group">
+            <label for="requestHospital">Hospital</label>
+            <select id="requestHospital" required>
+                <option value="">Select hospital</option>
+            </select>
+        </div>
+
+        <div class="input-group">
+            <label for="requestUrgency">Emergency Level</label>
+            <select id="requestUrgency" required>
+                <option value="Normal">Normal</option>
+                <option value="Urgent">Urgent</option>
+                <option value="Critical">Critical</option>
+            </select>
+        </div>
+
+        <div class="input-group">
+            <label for="requestContact">Contact Number</label>
+            <input type="tel" id="requestContact"
+                   pattern="[0-9]{10}" maxlength="10"
+                   placeholder="10-digit phone number" required>
+        </div>
+
+        <button type="submit" class="login-btn">
+            Submit Blood Request
+        </button>
+
+        <p id="requestMessage" class="message"></p>
+
+    </form>
+</section>
+        <section class="section">
+
+            <h2 class="section-title">📋 Submitted Blood Requests</h2>
+
+            <div id="bloodRequestList"></div>
+
+        </section>
+            <h3>Hospitals</h3>
+            
+<!-- ADD HOSPITAL -->
+<section class="section">
+    <h2>Add New Hospital</h2>
+
+    <form id="addHospitalForm">
+        <label>Hospital Name</label>
+        <input type="text" id="newHospitalName" required>
+
+        <label>Hospital Location</label>
+        <input type="text" id="newHospitalLocation" required>
+
+        <label>Phone Number</label>
+        <input type="tel" id="newHospitalPhone"
+               pattern="[0-9]{10}" maxlength="10" required>
+
+        <button type="submit">Add Hospital</button>
+        <p id="addHospitalMessage"></p>
+    </form>
+</section>
+
+<!-- ADD PATIENT -->
+<section class="section">
+    <h2>Add New Patient</h2>
+
+    <form id="addPatientForm">
+        <label>Patient Name</label>
+        <input type="text" id="newPatientName" required>
+
+        <label>Blood Group</label>
+        <select id="newPatientBlood" required>
+            <option value="">Select blood group</option>
+            <option>A+</option>
+            <option>A-</option>
+            <option>B+</option>
+            <option>B-</option>
+            <option>AB+</option>
+            <option>AB-</option>
+            <option>O+</option>
+            <option>O-</option>
+        </select>
+
+        <label>Select Hospital</label>
+        <select id="newPatientHospital" required>
+            <option value="">Select hospital</option>
+        </select>
+
+        <label>Contact Number</label>
+        <input type="tel" id="newPatientContact"
+               pattern="[0-9]{10}" maxlength="10" required>
+
+        <button type="submit">Add Patient</button>
+        <p id="addPatientMessage"></p>
+    </form>
+</section>
+
+
+
+            <div
+                class="stat-number"
+                id="hospitalCount">
+                0
+            </div>
+
+        </div>
+
+
+        <div class="stat-card">
+
+            <h3>Blood Requests</h3>
+
+            <div
+                class="stat-number"
+                id="patientCount">
+                0
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- PROFILE -->
+
+    <section
+        id="donor"
+        class="profile-card">
+
+        <h2>My Blood Donation Profile</h2>
+
+        <div class="profile-grid">
+
+            <div class="profile-item">
+
+                <span>Full Name</span>
+
+                <strong id="profileName">
+                    -
+                </strong>
+
+            </div>
+
+
+            <div class="profile-item">
+
+                <span>Phone Number</span>
+
+                <strong id="profilePhone">
+                    -
+                </strong>
+
+            </div>
+
+
+            <div class="profile-item">
+
+                <span>Email</span>
+
+                <strong id="profileEmail">
+                    -
+                </strong>
+
+            </div>
+
+
+            <div class="profile-item">
+
+                <span>Blood Group</span>
+
+                <strong id="profileBlood">
+                    -
+                </strong>
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- BLOOD MATCHING -->
+
+    <section class="section">
+
+        <h2 class="section-title">
+            Find Matching Blood Donors
+        </h2>
+
+
+        <div class="match-box">
+
+            <select id="requiredBlood">
+
+                <option value="">
+                    Select Patient Blood Group
+                </option>
+
+                <option value="A+">A+</option>
+                <option value="A-">A-</option>
+
+                <option value="B+">B+</option>
+                <option value="B-">B-</option>
+
+                <option value="AB+">AB+</option>
+                <option value="AB-">AB-</option>
+
+                <option value="O+">O+</option>
+                <option value="O-">O-</option>
+
+            </select>
+
+
+            <button
+                type="button"
+                onclick="findMatchingDonors()">
+
+                🔍 Find Matching Donors
+
+            </button>
+
+        </div>
+
+
+        <div id="matchingResults">
+
+        </div>
+
+    </section>
+
+
+    <!-- HOSPITALS -->
+
+    <section
+        id="hospitals"
+        class="section">
+
+        <h2 class="section-title">
+            🏥 Hospital Network
+        </h2>
+
+        <div id="hospitalList">
+
+        </div>
+
+    </section>
+
+
+    <!-- PATIENTS -->
+
+    <section
+        id="patients"
+        class="section">
+
+        <h2 class="section-title">
+            🚨 Patients Requiring Blood
+        </h2>
+        
+
+        <div id="patientList">
+
+        </div>
+
+    </section>
+
+</main>
+
+
+<footer class="footer-text">
+
+    🩸 Smart Local Emergency & Blood Network
+
+</footer>
+
+
+<script src="script.js"></script>
+
+</body>
+
+</html>

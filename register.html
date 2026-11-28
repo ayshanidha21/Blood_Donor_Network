@@ -1,0 +1,167 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Create Account | Blood Network</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+<div class="auth-page">
+
+    <div class="auth-card">
+
+        <div class="auth-info">
+
+            <div class="logo-circle">🩸</div>
+
+            <h1>Blood Network</h1>
+
+            <p class="tagline">
+                Smart Local Emergency & Blood Network
+            </p>
+
+            <div class="info-content">
+
+                <div class="info-item">
+                    <span>❤️</span>
+                    <div>
+                        <h3>Save Lives</h3>
+                        <p>Connect donors with patients quickly.</p>
+                    </div>
+                </div>
+
+                <div class="info-item">
+                    <span>🏥</span>
+                    <div>
+                        <h3>Emergency Support</h3>
+                        <p>Find hospitals and blood support easily.</p>
+                    </div>
+                </div>
+
+                <div class="info-item">
+                    <span>🩸</span>
+                    <div>
+                        <h3>Blood Matching</h3>
+                        <p>Find compatible blood donors.</p>
+                    </div>
+                </div>
+
+            </div>
+
+        </div>
+
+
+        <div class="auth-form">
+
+            <div class="form-heading">
+                <h2>Create Account</h2>
+                <p>Register to join the Blood Network.</p>
+            </div>
+
+
+            <form id="registerForm">
+
+                <div class="input-group">
+                    <label for="registerName">Full Name</label>
+
+                    <input
+                        type="text"
+                        id="registerName"
+                        placeholder="Enter your full name"
+                        required
+                    >
+                </div>
+
+
+                <div class="input-group">
+                    <label for="registerPhone">Phone Number</label>
+
+                    <input
+                        type="tel"
+                        id="registerPhone"
+                        placeholder="Enter 10 digit phone number"
+                        maxlength="10"
+                        required
+                    >
+                </div>
+
+
+                <div class="input-group">
+                    <label for="registerEmail">Email Address</label>
+
+                    <input
+                        type="email"
+                        id="registerEmail"
+                        placeholder="Enter your email"
+                        required
+                    >
+                </div>
+
+
+                <div class="input-group">
+                    <label for="registerBloodGroup">Blood Group</label>
+
+                    <select id="registerBloodGroup" required>
+
+                        <option value="">Select Blood Group</option>
+
+                        <option value="A+">A+</option>
+                        <option value="A-">A-</option>
+                        <option value="B+">B+</option>
+                        <option value="B-">B-</option>
+                        <option value="AB+">AB+</option>
+                        <option value="AB-">AB-</option>
+                        <option value="O+">O+</option>
+                        <option value="O-">O-</option>
+
+                    </select>
+                </div>
+
+
+                <div class="input-group">
+                    <label for="registerPassword">Password</label>
+
+                    <input
+                        type="password"
+                        id="registerPassword"
+                        placeholder="Minimum 6 characters"
+                        required
+                    >
+                </div>
+
+
+                <button type="submit" class="login-btn">
+                    Create Account
+                </button>
+
+
+                <p id="registerMessage" class="message"></p>
+
+            </form>
+
+
+            <div class="register-text">
+
+                Already have an account?
+
+                <a href="index.html">
+                    Login
+                </a>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+
+
+<script src="script.js"></script>
+
+</body>
+</html>
